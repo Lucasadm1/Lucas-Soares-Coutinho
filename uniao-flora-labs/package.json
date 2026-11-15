@@ -1,0 +1,21 @@
+{
+  "name": "uniao-flora-labs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "União Flora Labs — calculadoras educativas de medidas corporais, energia e bem-estar (Fase 1).",
+  "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "dev": "npm run pages && vite",
+    "build": "npm run pages && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
