@@ -146,6 +146,7 @@ public class MainActivity extends Activity {
         q.addView(btn("Sincronizar hora", v -> quickTime()));
         q.addView(btn("Batimentos", v -> quickHeart()));
         q.addView(btn("Info", v -> quickInfo()));
+        q.addView(btn("Ouvir tudo", v -> listenAll()));
         quickBar.addView(q);
         quickBar.setVisibility(View.GONE);
         root.addView(quickBar);
@@ -583,6 +584,18 @@ public class MainActivity extends Activity {
         BluetoothGattCharacteristic c = find("2A37");
         if (c == null) log("Este relógio não expõe batimentos padrão (2A37).");
         else doNotify(c, true);
+    }
+
+    private void listenAll() {
+        int n = 0;
+        for (BluetoothGattCharacteristic c : chars) {
+            if ((c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_NOTIFY
+                    | BluetoothGattCharacteristic.PROPERTY_INDICATE)) != 0) {
+                doNotify(c, true);
+                n++;
+            }
+        }
+        log("Ouvindo " + n + " canais com notificação...");
     }
 
     private void quickInfo() {
