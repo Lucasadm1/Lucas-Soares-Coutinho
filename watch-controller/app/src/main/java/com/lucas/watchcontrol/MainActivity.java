@@ -354,6 +354,7 @@ public class MainActivity extends Activity {
                 for (BluetoothGattCharacteristic c : s.getCharacteristics()) {
                     chars.add(c);
                     r.add(label(s.getUuid()) + "\n  " + label(c.getUuid()) + "  [" + props(c.getProperties()) + "]");
+                    log("GATT svc=" + s.getUuid() + " char=" + c.getUuid() + " [" + props(c.getProperties()) + "]");
                 }
             }
             log("Serviços descobertos: " + g.getServices().size() + ", características: " + chars.size());
